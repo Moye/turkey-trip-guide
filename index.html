@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>土耳其8日攻略｜伊斯坦布尔→卡什→安塔利亚→卡帕多奇亚→伊斯坦布尔</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: #f8f5f0;
+      color: #2d2a24;
+      line-height: 1.7;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 30%, #2d6a8f 60%, #4a9eb5 100%);
+      color: #fff;
+      padding: 80px 20px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 50%, rgba(74,158,181,0.15) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 50%, rgba(45,106,143,0.2) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-20px, 20px); }
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 6px; letter-spacing: 2px; }
+    .hero .subtitle { font-size: 1.05rem; opacity: 0.85; margin-bottom: 8px; }
+    .hero .route-line {
+      font-size: 1.1rem; font-weight: 600; margin: 10px 0;
+      background: rgba(255,255,255,0.1); display: inline-block; padding: 6px 20px; border-radius: 20px;
+    }
+    .hero .date-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 20px;
+      border-radius: 24px;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+    .quick-facts {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin: -40px auto 40px;
+      max-width: 800px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .quick-facts .fact { text-align: center; }
+    .quick-facts .fact .icon { font-size: 1.6rem; margin-bottom: 4px; }
+    .quick-facts .fact .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #999; }
+    .quick-facts .fact .value { font-size: 0.9rem; font-weight: 600; color: #2d2a24; }
+
+    .section { margin-bottom: 48px; }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #2d6a8f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .route-map {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      margin-bottom: 24px;
+    }
+    .route-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .route-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 68px;
+    }
+    .route-step .city-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .route-step .city-name { font-size: 0.82rem; font-weight: 600; }
+    .route-step .city-days { font-size: 0.7rem; color: #888; }
+    .route-arrow { font-size: 1.2rem; color: #ccc; flex-shrink: 0; }
+
+    .city-dot.ist { background: #e94560; }
+    .city-dot.kas { background: #1a8a7a; }
+    .city-dot.ant { background: #2d6a8f; }
+    .city-dot.cap { background: #0f3460; }
+
+    .day-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+      transition: transform 0.2s;
+      border-left: 4px solid #2d6a8f;
+    }
+    .day-card:hover { transform: translateY(-2px); }
+    .day-card.sea { border-left-color: #1a8a7a; }
+    .day-card.city { border-left-color: #e94560; }
+    .day-card.cave { border-left-color: #0f3460; }
+    .day-card.depart { border-left-color: #888; }
+    .day-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .day-number {
+      background: #2d6a8f;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .day-card.sea .day-number { background: #1a8a7a; }
+    .day-card.city .day-number { background: #e94560; }
+    .day-card.cave .day-number { background: #0f3460; }
+    .day-card.depart .day-number { background: #888; }
+    .day-title { font-size: 1.1rem; font-weight: 700; }
+    .day-subtitle { font-size: 0.8rem; color: #888; }
+    .day-body { padding-left: 54px; }
+    .day-body p { margin-bottom: 8px; font-size: 0.93rem; }
+    .day-body .transport-row {
+      background: #f8f6f2;
+      border-radius: 8px;
+      padding: 8px 14px;
+      margin: 8px 0;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .day-tips {
+      background: #f0f7ff;
+      border-left: 4px solid #2d6a8f;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+    .day-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .day-highlights .hl {
+      background: #e8f4f8;
+      color: #2d6a8f;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+    .day-highlights .hl.sea-hl { background: #e0f5ef; color: #1a8a7a; }
+
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .budget-table th {
+      background: #1a3a5c;
+      color: #fff;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .budget-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid #f0eee8;
+      font-size: 0.88rem;
+    }
+    .budget-table tr:last-child td { border-bottom: none; font-weight: 700; background: #f0f7ff; }
+    .budget-table tr:hover td { background: #faf8f4; }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .tip-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .tip-card .tip-icon { font-size: 1.5rem; margin-bottom: 4px; }
+    .tip-card h4 { font-size: 0.92rem; margin-bottom: 4px; }
+    .tip-card p { font-size: 0.83rem; color: #555; }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .food-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .food-item .food-icon { font-size: 1.6rem; }
+    .food-item .food-name { font-weight: 600; font-size: 0.88rem; margin: 4px 0; }
+    .food-item .food-price { font-size: 0.76rem; color: #2d6a8f; }
+
+    .footer {
+      text-align: center;
+      padding: 36px 20px;
+      color: #888;
+      font-size: 0.83rem;
+      border-top: 1px solid #e8e4de;
+      margin-top: 36px;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero .route-line { font-size: 0.9rem; }
+      .quick-facts { padding: 20px 16px; margin: -30px 16px 30px; grid-template-columns: repeat(2,1fr); }
+      .route-arrow { font-size: 0.9rem; }
+      .day-body { padding-left: 0; margin-top: 8px; }
+      .day-card { padding: 16px; }
+      .section-title { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>🇹🇷 土耳其 · 8日逆时针环线</h1>
+    <div class="route-line">伊斯坦布尔(3天) → 卡什(2天) → 安塔利亚(经停) → 卡帕多奇亚(1.5天) → 伊斯坦布尔(晨到)</div>
+    <div class="date-badge">📅 9月27日（6:30到）→ 10月4日（15:40飞）</div>
+  </div>
+</section>
+
+<div class="container">
+
+  <div class="quick-facts">
+    <div class="fact"><div class="icon">🛂</div><div class="label">签证</div><div class="value">免签</div></div>
+    <div class="fact"><div class="icon">🌡️</div><div class="label">9月气温</div><div class="value">25-32°C·可下水</div></div>
+    <div class="fact"><div class="icon">🌊</div><div class="label">海水温度</div><div class="value">24-26°C·完美</div></div>
+    <div class="fact"><div class="icon">💰</div><div class="label">人均预算</div><div class="value">¥13,000–19,000</div></div>
+    <div class="fact"><div class="icon">✈️</div><div class="label">国内飞行</div><div class="value">3段</div></div>
+  </div>
+
+  <!-- Route -->
+  <div class="section">
+    <h2 class="section-title">🗺️ 路线总览</h2>
+    <div class="route-map">
+      <div class="route-steps">
+        <div class="route-step">
+          <div class="city-dot ist">IST</div>
+          <span class="city-name">伊斯坦布尔</span>
+          <span class="city-days">9/27-29 · 3天 🏙️</span>
+        </div>
+        <span class="route-arrow">✈️→🚌</span>
+        <div class="route-step">
+          <div class="city-dot kas">KAŞ</div>
+          <span class="city-name">卡什</span>
+          <span class="city-days">9/30-10/1 · 2天 🌊</span>
+        </div>
+        <span class="route-arrow">🚗 D400</span>
+        <div class="route-step">
+          <div class="city-dot ant">ANT</div>
+          <span class="city-name">安塔利亚(经停)</span>
+          <span class="city-days">10/2 转机</span>
+        </div>
+        <span class="route-arrow">✈️</span>
+        <div class="route-step">
+          <div class="city-dot cap">CAP</div>
+          <span class="city-name">卡帕多奇亚</span>
+          <span class="city-days">10/2-3 · 1.5天 🎈</span>
+        </div>
+        <span class="route-arrow">✈️</span>
+        <div class="route-step">
+          <div class="city-dot ist">IST</div>
+          <span class="city-name">伊斯坦布尔</span>
+          <span class="city-days">10/4下午15:40飞走</span>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding:10px;background:#f8f6f2;border-radius:8px;font-size:0.84rem;text-align:center;">
+        🔄 <strong>逆时针环线</strong>：伊斯坦布尔3天→飞达拉曼→大巴到卡什(2h)→卡什看海2天→D400大巴经安塔利亚→飞卡帕1.5天→午前飞回伊斯坦布尔→15:40从容回国
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily -->
+  <div class="section">
+    <h2 class="section-title">📅 每日详细行程（土耳其时间）</h2>
+
+    <!-- Day 1 -->
+    <div class="day-card city">
+      <div class="day-header">
+        <div class="day-number">1</div>
+        <div>
+          <div class="day-title">伊斯坦布尔 · 千年古都初印象</div>
+          <div class="day-subtitle">9月27日（周六）📍 苏丹艾哈迈德老城区</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="transport-row">✈️ <strong>6:30</strong> 抵达伊斯坦布尔新机场（IST）→ 乘机场大巴/Havaist到苏丹艾哈迈德区（~1h）</div>
+        <p>🛏️ 到酒店放行李（建议选可早入住或先寄存），附近吃个传统土耳其早餐（奶酪+橄榄+蜂蜜+红茶，约¥25）。</p>
+        <p>🕌 下午漫步苏丹艾哈迈德广场，依次打卡：<br>
+        <strong>蓝色清真寺</strong>（免费，女性需围巾包头）→ <strong>圣索菲亚大教堂</strong>（¥210，1500年穹顶，拜占庭巅峰）→ <strong>地下水宫</strong>（¥442，336根石柱，神秘美杜莎头像）。</p>
+        <p>🌆 傍晚去 <strong>Eminönü 码头</strong>，花6元吃一份烤鱼面包（Balık Ekmek），看金角湾日落。</p>
+        <div class="day-highlights">
+          <span class="hl">🆓 蓝色清真寺免费</span>
+          <span class="hl">🏛️ 圣索菲亚 ¥210</span>
+          <span class="hl">💧 地下水宫 ¥442</span>
+          <span class="hl">🐟 烤鱼面包 ¥6</span>
+        </div>
+        <div class="day-tips">💡 换汇到老城区换更划算。地铁站买伊斯坦布尔公交卡（İstanbulkart），地铁/公交/轮渡都能用。护照随身带复印件。</div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card city">
+      <div class="day-header">
+        <div class="day-number">2</div>
+        <div>
+          <div class="day-title">伊斯坦布尔 · 皇宫 + 博斯普鲁斯</div>
+          <div class="day-subtitle">9月28日（周日）📍 托普卡帕宫 · 海峡 · 大巴扎</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <p>🏛️ 上午参观 <strong>托普卡帕宫</strong>（¥530，奥斯曼帝国故宫，珍宝馆藏86克拉大钻石），可加购后宫门票。建议9点前到避开旅行团。</p>
+        <p>🚢 中午在 Eminönü 码头坐 <strong>公共轮渡</strong> 游博斯普鲁斯海峡（仅¥10，比观光船便宜10倍），吹着海风看欧亚两岸别墅和宫殿。</p>
+        <p>🛍️ 下午逛 <strong>大巴扎</strong>（4000家店，砍价从30%起）买点小纪念品，再去 <strong>香料市场</strong> 买苹果茶和软糖。</p>
+        <p>🍽️ 晚餐推荐 <strong>Hafız Mustafa</strong> 吃甜品（米布丁、果仁蜜饼），或去独立大街吃烤肉。</p>
+        <div class="day-highlights">
+          <span class="hl">🚢 公共轮渡 ¥10</span>
+          <span class="hl">🏛️ 托普卡帕宫 ¥530</span>
+          <span class="hl">🛍️ 大巴扎砍价30%</span>
+        </div>
+        <div class="day-tips">💡 今天主要在老城区活动，全程步行可达。明天要早起飞南方，今晚早点休息～</div>
+      </div>
+    </div>
+
+    <!-- Day 3 - NEW: Istanbul Day 3 -->
+    <div class="day-card city">
+      <div class="day-header">
+        <div class="day-number">3</div>
+        <div>
+          <div class="day-title">伊斯坦布尔 · 深入探索日</div>
+          <div class="day-subtitle">9月29日（周一）📍 苏莱曼尼耶 · 加拉太 · 巴拉特</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <p>🕌 上午去 <strong>苏莱曼尼耶清真寺</strong>（免费，伊斯坦布尔最美清真寺，游客比蓝色清真寺少得多，观景台可以俯瞰金角湾全景）。</p>
+        <p>🌉 中午步行穿过 <strong>加拉太桥</strong>，看桥上钓鱼的人们，过桥后登上 <strong>加拉太塔</strong>（¥200，360度俯瞰老城全景）。</p>
+        <p>📸 下午探索 <strong>巴拉特（Balat）彩色街区</strong>— 伊斯坦布尔的彩虹社区，五颜六色的房子、复古咖啡馆、手工艺品店，拍照超出片！<br>
+        &nbsp;&nbsp;→ 顺路逛 <strong>香料市场</strong> 最后扫货，买土耳其软糖、苹果茶、藏红花。</p>
+        <p>🍽️ 晚餐在 <strong>独立大街</strong> 吃土耳其烤肉 + 土耳其冰淇淋（¥5），感受伊斯坦布尔的夜生活。</p>
+        <div class="day-highlights">
+          <span class="hl">🕌 苏莱曼尼耶免费</span>
+          <span class="hl">🗼 加拉太塔 ¥200</span>
+          <span class="hl">📸 巴拉特彩色街区</span>
+          <span class="hl">🛍️ 香料市场扫货</span>
+        </div>
+        <div class="day-tips">💡 今天是伊斯坦布尔最后一天！晚上好好休息，明天一早飞南方看海。如果时间充裕，苏莱曼尼耶清真寺旁边的独立大街可以逛到很晚。</div>
+      </div>
+    </div>
+
+    <!-- Day 4 - Fly to Dalaman → Bus to Kaş -->
+    <div class="day-card sea">
+      <div class="day-header">
+        <div class="day-number">4</div>
+        <div>
+          <div class="day-title">✈️ 伊斯坦布尔 → 卡什（经达拉曼）</div>
+          <div class="day-subtitle">9月30日（周三）📍 飞达拉曼 · 大巴到卡什</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="transport-row">✈️ <strong>上午</strong> 伊斯坦布尔（IST/SAW）→ 达拉曼（DLM），飞行约1h15min，飞马/AJet早班机约¥200-500</div>
+        <p>🚌 抵达达拉曼机场后，门口就有 <strong>Havaş 大巴</strong> 直达卡什（约2h，票价约¥50），经过费特希耶、Ölüdeniz（土耳其死海）海岸线，一路也是无敌海景🌊</p>
+        <p>🏡 <strong>中午前后</strong> 就能抵达卡什！比飞安塔利亚省了1.5h大巴，多出整个下午享受小镇。</p>
+        <p>🏖️ 下午去 <strong>Küçük Çakıl Beach</strong>（步行5分钟）踩水游泳，或租个海滩椅喝杯果汁，享受地中海的午后阳光。</p>
+        <p>🌅 傍晚在镇上海边餐厅吃烤鱼，看日落染红海面，这才是度假该有的节奏🍷</p>
+        <div class="day-highlights">
+          <span class="hl sea-hl">✈️ 飞达拉曼 ¥200-500</span>
+          <span class="hl sea-hl">🚌 大巴到卡什 2h</span>
+          <span class="hl sea-hl">🏖️ 下午就到了！</span>
+        </div>
+        <div class="day-tips">💡 <strong>达拉曼机场小但高效</strong>，出来就是Havaş大巴站。大巴走的沿海公路经费特希耶→Ölüdeniz→卡什，窗外的Turquoise Coast也是一绝！大巴上买票即可，不用提前订。</div>
+      </div>
+    </div>
+
+    <!-- Day 5 - Shift: Kaş Full Day -->
+    <div class="day-card sea">
+      <div class="day-header">
+        <div class="day-number">5</div>
+        <div>
+          <div class="day-title">🌊 卡什 · 沉浸果冻海一整天</div>
+          <div class="day-subtitle">10月1日（周四）📍 跳岛浮潜 / 海滩躺平</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <p>今天彻底放空！推荐方案：</p>
+        <p><strong>方案A 🚤 跳岛游 + 浮潜（首推）</strong><br>
+        参加半日/一日游船去 <strong>Kekova沉没之城</strong>，碧绿透明的海面下能看到古罗马石阶和房屋遗址。在无人海湾停船浮潜，水清可见底！约¥200-300/人含午餐。</p>
+        <p><strong>方案B 🏖️ 海滩日</strong><br>
+        在卡什汽车站坐 <strong>小巴（Dolmuş）</strong> 去 <strong>Kaputaş海滩</strong>（约20min，¥10），土耳其最著名的果冻海！走下190级台阶到沙滩游泳拍照。下午去镇上的 <strong>Büyük Çakıl Beach</strong> 鹅卵石海滩或 <strong>İnceboğaz</strong> 风平浪静的海湾。</p>
+        <p><strong>方案C 🛵 半岛探险</strong><br>
+        在镇上租小摩托（约¥150/天，不需要国际驾照），自己探索Çukurbağ半岛隐秘海湾。</p>
+        <div class="day-highlights">
+          <span class="hl sea-hl">🚤 Kekova跳岛 ¥200-300</span>
+          <span class="hl sea-hl">🏖️ Kaputaş果冻海</span>
+          <span class="hl sea-hl">🛵 租摩托 ¥150/天</span>
+        </div>
+        <div class="day-tips">💡 9月底太阳依然很晒，做好防晒！带好泳衣和浮潜装备。</div>
+      </div>
+    </div>
+
+    <!-- Day 6 - Kaş → Bus(D400) → Antalya → ✈️ Cappadocia -->
+    <div class="day-card sea">
+      <div class="day-header">
+        <div class="day-number">6</div>
+        <div>
+          <div class="day-title">🚌 D400 → 安塔利亚 → ✈️ 卡帕多奇亚</div>
+          <div class="day-subtitle">10月2日（周五）📍 Kaputaş · 安塔利亚老城 · 飞卡帕</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <p>☀️ 早上最后享受卡什！去 <strong>Kaputaş海滩</strong> 再游一次（早上去人少光线最美，坐小巴20min就到），或在镇上买地中海特产（橄榄油、手工皂）。</p>
+        <div class="transport-row">🚌 <strong>10:00-11:00</strong> 从卡什车站坐大巴出发，沿D400开往安塔利亚（3.5h），靠右边坐看海景一路相伴<br>
+        🏛️ <strong>14:00-15:00</strong> 抵达安塔利亚汽车站，打车到老城区（¥20），速逛卡莱伊奇：哈德良门→罗马海港<br>
+        🚕 <strong>15:30</strong> 打车去安塔利亚机场（20min）<br>
+        ✈️ <strong>16:00-17:00</strong> 安塔利亚（AYT）→ 卡帕多奇亚（NAV/ASR），飞行1.5h，约¥400-600</div>
+        <p>🏨 到达卡帕后酒店接机，入住 <strong>格雷梅洞穴酒店</strong>。</p>
+        <p>🌅 傍晚去 <strong>日落观景台</strong>（免费），看"外星地貌"被夕阳染成金色。</p>
+        <p>🍖 晚餐推荐 <strong>陶罐炖肉</strong>（Testi Kebab，约¥30），现场敲开陶罐仪式感满满！</p>
+        <div class="day-highlights">
+          <span class="hl sea-hl">🛣️ D400告别海景</span>
+          <span class="hl">🏛️ 安塔利亚老城速览</span>
+          <span class="hl">✈️ 飞卡帕 ¥400-600</span>
+          <span class="hl">🍲 陶罐炖肉 ¥30</span>
+        </div>
+        <div class="day-tips">💡 大巴从卡什到安塔利亚约3.5h，班次频繁（Batı Antalya Tur等公司），上车买票即可。如果不想赶可以在卡什多住一晚，第二天一早再出发。卡帕有两个机场：开塞利（ASR）航班多，内夫谢希尔（NAV）离格雷梅更近。</div>
+      </div>
+    </div>
+
+    <!-- Day 7 - Cappadocia Full Day -->
+    <div class="day-card cave">
+      <div class="day-header">
+        <div class="day-number">7</div>
+        <div>
+          <div class="day-title">🎈 卡帕多奇亚 · 热气球 + 外星地貌</div>
+          <div class="day-subtitle">10月3日（周六）📍 热气球 · 红线一日游 · 地下城</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <p>🎈 <strong>凌晨4:00-6:00</strong> — 热气球飞行！日出时漂浮在"月球表面"，上百个热气球齐飞，人生必体验！推荐 <strong>Royal</strong> 或 <strong>Butterfly</strong> 公司（约¥1,200-1,800，含接送+香槟+证书）。必须提前1个月预订！</p>
+        <p>🏞️ 热气球回来吃完早餐后，参加 <strong>红线一日游</strong>（约¥120）：<br>
+        <strong>格雷梅露天博物馆</strong>（岩石教堂千年壁画）→ <strong>帕夏贝精灵烟囱</strong>（蘑菇状石柱）→ <strong>迪夫里特峡谷</strong>→ <strong>阿瓦诺斯陶器小镇</strong>。</p>
+        <p>🏚️ 下午去 <strong>德林库尤地下城</strong>（¥70），深入地下8层85米，能容纳2万人避难。</p>
+        <p>🌄 傍晚去 <strong>玫瑰谷</strong> 看日落（免费），岩石在夕阳下变成粉红色，拍照绝美。</p>
+        <div class="day-highlights">
+          <span class="hl">🎈 热气球 ¥1,200-1,800</span>
+          <span class="hl">🏞️ 红线一日游 ¥120</span>
+          <span class="hl">🏚️ 地下城 ¥70</span>
+        </div>
+        <div class="day-tips">💡 今晚是最後一晚！早点睡，明早4点出发去机场赶飞伊斯坦布尔的中转航班。</div>
+      </div>
+    </div>
+
+    <!-- Day 8 - Departure -->
+    <div class="day-card depart">
+      <div class="day-header">
+        <div class="day-number">8</div>
+        <div>
+          <div class="day-title">🛫 卡帕多奇亚 → 伊斯坦布尔 → 回国</div>
+          <div class="day-subtitle">10月4日（周日）📍 午前飞伊斯坦布尔 · 15:40起飞回国</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <p>☀️ <strong>睡到自然醒</strong>（不用赶凌晨！），在洞穴酒店露台吃个悠闲的土耳其早餐，最后看一次热气球飘过天空🎈</p>
+        <p>📸 还有时间的话，去镇上买点伴手礼（手绘陶瓷碗、土耳其软糖），或去鸽子谷拍最后几张照片。</p>
+        <div class="transport-row">✈️ <strong>10:00-11:00</strong> 从格雷梅出发去机场（30-40min）<br>
+        ✈️ <strong>11:00-12:00</strong> 卡帕（NAV/ASR）→ 伊斯坦布尔（IST），飞行1.5h，约¥400<br>
+        🛬 <strong>~12:30-13:30 到达伊斯坦布尔机场</strong></div>
+        <p>☕ 到IST后还有2-3小时，可以逛免税店补货（土耳其软糖、苹果茶、香料、玫瑰水、橄榄皂都是好伴手礼）。</p>
+        <p>🛫 <strong>15:40</strong> 伊斯坦布尔起飞回国，满载美好回忆！🇹🇷❤️</p>
+        <div class="day-highlights">
+          <span class="hl">😴 睡到自然醒</span>
+          <span class="hl">☀️ 洞穴酒店早餐</span>
+          <span class="hl">✈️ 11点从容飞IST</span>
+          <span class="hl">🛍️ 机场免税店补货</span>
+        </div>
+        <div class="day-tips">💡 <strong>15:40才飞，完全不用赶！</strong> 建议订卡帕→IST中午前抵达的航班（如TK2001 8:25→9:55 或 土航午前航班）。到IST后有充足时间办退税、逛免税店。退税流程较慢，建议先办退税查验再过安检。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accommodation -->
+  <div class="section">
+    <h2 class="section-title">🏨 住宿推荐（两人出行）</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+      <!-- Istanbul -->
+      <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,0.06);grid-column:1/-1;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="background:#e94560;color:#fff;padding:4px 14px;border-radius:12px;font-size:0.8rem;font-weight:600;">3晚</span>
+          <span style="font-size:1.1rem;font-weight:700;">🏙️ 伊斯坦布尔</span>
+          <span style="font-size:0.85rem;color:#888;">📍 苏丹艾哈迈德老城区</span>
+        </div>
+        <p style="font-size:0.9rem;margin-bottom:10px;">住在老城区（Sultanahmet）最方便，主要景点步行可达，餐厅和交通都集中。</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+          <div style="background:#f8f6f2;border-radius:10px;padding:12px;">
+            <div style="font-weight:600;font-size:0.88rem;">💰 经济型</div>
+            <div style="font-size:0.82rem;color:#555;margin:4px 0;">¥200-350/间/晚</div>
+            <div style="font-size:0.8rem;color:#2d6a8f;">Cheers Hostel / Agora Hotel</div>
+          </div>
+          <div style="background:#e8f4f8;border-radius:10px;padding:12px;">
+            <div style="font-weight:600;font-size:0.88rem;">👍 性价比之选</div>
+            <div style="font-size:0.82rem;color:#555;margin:4px 0;">¥350-600/间/晚</div>
+            <div style="font-size:0.8rem;color:#2d6a8f;">Mercure Istanbul Altunizade / Dosso Dossi Old City</div>
+          </div>
+          <div style="background:#fef3e2;border-radius:10px;padding:12px;">
+            <div style="font-weight:600;font-size:0.88rem;">🌟 舒适型</div>
+            <div style="font-size:0.82rem;color:#555;margin:4px 0;">¥600-1,000/间/晚</div>
+            <div style="font-size:0.8rem;color:#2d6a8f;">Seven Hills Hotel / Sultanhan Hotel - Special Class</div>
+          </div>
+        </div>
+        <div style="font-size:0.82rem;color:#888;margin-top:8px;">💡 建议选含早餐的，土耳其早餐很丰盛，省一顿饭钱</div>
+      </div>
+
+      <!-- Kaş -->
+      <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="background:#1a8a7a;color:#fff;padding:4px 14px;border-radius:12px;font-size:0.8rem;font-weight:600;">2晚</span>
+          <span style="font-size:1.1rem;font-weight:700;">🌊 卡什</span>
+        </div>
+        <p style="font-size:0.9rem;margin-bottom:8px;">住镇中心或海边，小而美的民宿为主，没有大型度假村。</p>
+        <div style="font-size:0.85rem;line-height:1.8;">
+          <strong>经济</strong> ¥150-300/间/晚 · 民宿/青旅<br>
+          <strong>👍 推荐</strong> ¥300-600/间/晚 · 海边精品<br>
+          &nbsp;&nbsp;→ Mandalina Luxury Suites（餐厅绝赞）<br>
+          &nbsp;&nbsp;→ Kairos Hotel（海景观景台）<br>
+          <strong>舒适</strong> ¥600-900/间/晚 · 带泳池的<br>
+          &nbsp;&nbsp;→ Hotel Villa No. 9 / Kulube Hotel
+        </div>
+      </div>
+
+      <!-- Antalya transit -->
+      <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="background:#2d6a8f;color:#fff;padding:4px 14px;border-radius:12px;font-size:0.8rem;font-weight:600;">🔄 经停</span>
+          <span style="font-size:1.1rem;font-weight:700;">🏛️ 安塔利亚</span>
+        </div>
+        <p style="font-size:0.9rem;margin-bottom:8px;">10/2只是经停逛老城+飞卡帕，不住宿。如果航班改成第二天，可住卡莱伊奇老城内。<br>
+        <span style="color:#888;font-size:0.82rem;">推荐：Tiffany Hotel / Puding Hotel（步行到哈德良门2分钟）</span></p>
+      </div>
+
+      <!-- Cappadocia -->
+      <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,0.06);grid-column:1/-1;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="background:#0f3460;color:#fff;padding:4px 14px;border-radius:12px;font-size:0.8rem;font-weight:600;">2晚</span>
+          <span style="font-size:1.1rem;font-weight:700;">🎈 卡帕多奇亚</span>
+          <span style="font-size:0.85rem;color:#888;">📍 格雷梅（Göreme）</span>
+        </div>
+        <p style="font-size:0.9rem;margin-bottom:10px;">到卡帕一定要住 <strong>洞穴酒店</strong>！格雷梅镇上最方便，步行到餐厅和观景台。酒店露台早上看热气球是标配体验。</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+          <div style="background:#f8f6f2;border-radius:10px;padding:12px;">
+            <div style="font-weight:600;font-size:0.88rem;">💰 经济型洞穴</div>
+            <div style="font-size:0.82rem;color:#555;margin:4px 0;">¥200-350/间/晚</div>
+            <div style="font-size:0.8rem;color:#2d6a8f;">Mithra Cave Hotel / Walnut House</div>
+          </div>
+          <div style="background:#e8f4f8;border-radius:10px;padding:12px;">
+            <div style="font-weight:600;font-size:0.88rem;">👍 经典洞穴</div>
+            <div style="font-size:0.82rem;color:#555;margin:4px 0;">¥400-700/间/晚</div>
+            <div style="font-size:0.8rem;color:#2d6a8f;">Kelebek Special Cave Hotel / Artemis Cave</div>
+          </div>
+          <div style="background:#fef3e2;border-radius:10px;padding:12px;">
+            <div style="font-weight:600;font-size:0.88rem;">🌟 网红露台</div>
+            <div style="font-size:0.82rem;color:#555;margin:4px 0;">¥700-1,200/间/晚</div>
+            <div style="font-size:0.8rem;color:#2d6a8f;">Museum Hotel / Sultan Cave Suites</div>
+          </div>
+        </div>
+        <div style="font-size:0.82rem;color:#888;margin-top:8px;">💡 洞穴酒店房型差异大，预订时确认是"真正岩洞房"而非水泥仿造。大部分酒店提供付费机场接机（¥40-60/人）</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Quick Summary -->
+  <div class="section">
+    <h2 class="section-title">📋 行程速览卡</h2>
+    <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,0.06);">
+      <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+        <tr style="border-bottom:1px solid #eee;">
+          <th style="padding:8px;text-align:left;color:#888;font-weight:400;">日期</th>
+          <th style="padding:8px;text-align:left;color:#888;font-weight:400;">城市</th>
+          <th style="padding:8px;text-align:left;color:#888;font-weight:400;">住宿</th>
+          <th style="padding:8px;text-align:left;color:#888;font-weight:400;">精华</th>
+        </tr>
+        <tr style="border-bottom:1px solid #f0eee8;">
+          <td style="padding:6px 8px;">9/27 六</td>
+          <td style="padding:6px 8px;font-weight:600;">伊斯坦布尔</td>
+          <td style="padding:6px 8px;">🏨 IST</td>
+          <td style="padding:6px 8px;">🕌蓝色清真寺·圣索菲亚·地下水宫</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0eee8;">
+          <td style="padding:6px 8px;">9/28 日</td>
+          <td style="padding:6px 8px;font-weight:600;">伊斯坦布尔</td>
+          <td style="padding:6px 8px;">🏨 IST</td>
+          <td style="padding:6px 8px;">🏛️托普卡帕宫·🚢博斯普鲁斯·🛍️大巴扎</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0eee8;">
+          <td style="padding:6px 8px;">9/29 一</td>
+          <td style="padding:6px 8px;font-weight:600;">伊斯坦布尔 🏙️</td>
+          <td style="padding:6px 8px;">🏨 IST</td>
+          <td style="padding:6px 8px;">🕌苏莱曼尼耶·🗼加拉太塔·📸巴拉特街区·🛍️香料市场</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0eee8;">
+          <td style="padding:6px 8px;">9/30 三</td>
+          <td style="padding:6px 8px;font-weight:600;">✈️→卡什</td>
+          <td style="padding:6px 8px;">🏨 卡什</td>
+          <td style="padding:6px 8px;">✈️飞达拉曼·🚌大巴到卡什·🏖️小镇初探</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0eee8;">
+          <td style="padding:6px 8px;">10/1 四</td>
+          <td style="padding:6px 8px;font-weight:600;">卡什🌊</td>
+          <td style="padding:6px 8px;">🏨 卡什</td>
+          <td style="padding:6px 8px;">🚤Kekova跳岛浮潜·🏖️Kaputaş果冻海</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0eee8;">
+          <td style="padding:6px 8px;">10/2 五</td>
+          <td style="padding:6px 8px;font-weight:600;">🚗D400→安塔利亚→✈️卡帕</td>
+          <td style="padding:6px 8px;">🏨 洞穴酒店</td>
+          <td style="padding:6px 8px;">🛣️D400返程·🏛️安塔利亚老城·✈️飞卡帕</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0eee8;">
+          <td style="padding:6px 8px;">10/3 六</td>
+          <td style="padding:6px 8px;font-weight:600;">卡帕多奇亚🎈</td>
+          <td style="padding:6px 8px;">🏨 洞穴酒店</td>
+          <td style="padding:6px 8px;">🎈热气球·🏞️红线一日游·🏚️地下城</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0eee8;">
+          <td style="padding:6px 8px;">10/4 日</td>
+          <td style="padding:6px 8px;font-weight:600;">✈️IST→回国</td>
+          <td style="padding:6px 8px;">🛫</td>
+          <td style="padding:6px 8px;">☀️洞穴早餐·✈️11点飞IST·🛫15:40回国</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Budget -->
+  <div class="section">
+    <h2 class="section-title">💰 预算参考（人均）</h2>
+    <table class="budget-table">
+      <thead>
+        <tr>
+          <th>项目</th>
+          <th>经济型 (¥)</th>
+          <th>舒适型 (¥)</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>✈️ 国际机票</td>
+          <td>8,600</td>
+          <td>8,600</td>
+          <td>国内转机往返（实际价格）</td>
+        </tr>
+        <tr>
+          <td>✈️ 国内三段飞</td>
+          <td>1,200</td>
+          <td>1,800</td>
+          <td>IST→DLM·AYT→卡帕·卡帕→IST</td>
+        </tr>
+        <tr>
+          <td>🏨 住宿 (7晚，1间房)</td>
+          <td>1,400</td>
+          <td>3,500</td>
+          <td>IST 3晚+卡什2晚+卡帕洞穴2晚，2人均摊更省</td>
+        </tr>
+        <tr>
+          <td>🍽️ 餐饮 (8天)</td>
+          <td>480</td>
+          <td>1,200</td>
+          <td>日均60-150元</td>
+        </tr>
+        <tr>
+          <td>🎫 门票</td>
+          <td>500</td>
+          <td>800</td>
+          <td>圣索菲亚、托普卡帕、地下城等</td>
+        </tr>
+        <tr>
+          <td>🚌 城际大巴</td>
+          <td>120</td>
+          <td>200</td>
+          <td>DLM→卡什 + 卡什→安塔利亚</td>
+        </tr>
+        <tr>
+          <td>🎈 热气球</td>
+          <td>0 (不坐)</td>
+          <td>1,500</td>
+          <td>人生必体验！</td>
+        </tr>
+        <tr>
+          <td>🚤 卡什出海</td>
+          <td>0 (不坐)</td>
+          <td>300</td>
+          <td>Kekova跳岛游含午餐</td>
+        </tr>
+        <tr>
+          <td>🚌 市内交通</td>
+          <td>200</td>
+          <td>400</td>
+          <td>公交/轮渡/接机</td>
+        </tr>
+        <tr>
+          <td>📱 其他</td>
+          <td>200</td>
+          <td>300</td>
+          <td>电话卡/零食/小费</td>
+        </tr>
+        <tr>
+          <td><strong>合计（不含体验项目）</strong></td>
+          <td><strong>¥12,580</strong></td>
+          <td><strong>¥16,800</strong></td>
+          <td>丰俭由人（国际机票已固定）</td>
+        </tr>
+        <tr>
+          <td><strong>合计（含热气球+出海）</strong></td>
+          <td><strong>¥14,080</strong></td>
+          <td><strong>¥18,600</strong></td>
+          <td>体验拉满版</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;padding:12px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.04);font-size:0.85rem;color:#555;">
+      👫 <strong>两人出行注意：</strong> 以上预算是<strong>单人</strong>费用。国际机票¥8,600/人已固定。住宿栏写的是整间房价格，两人同住的话住宿费<strong>除以2</strong>，每人约¥700-1,750（7晚）。<br>
+      以舒适型含体验项目为例：<strong>两人总花费约¥35,000-37,000</strong>（国际机票¥17,200 + 国内+住宿+餐饮+门票+体验约¥18,000-20,000）。
+    </div>
+  </div>
+
+  <!-- Must-Eat -->
+  <div class="section">
+    <h2 class="section-title">🍽️ 土耳其美食必吃清单</h2>
+    <div class="food-grid">
+      <div class="food-item"><div class="food-icon">🥙</div><div class="food-name">烤肉卷 Döner</div><div class="food-price">¥10-25</div></div>
+      <div class="food-item"><div class="food-icon">🍲</div><div class="food-name">陶罐炖肉 Testi</div><div class="food-price">¥30</div></div>
+      <div class="food-item"><div class="food-icon">🫓</div><div class="food-name">土耳其披萨 Pide</div><div class="food-price">¥20</div></div>
+      <div class="food-item"><div class="food-icon">🐟</div><div class="food-name">烤鱼 Balık</div><div class="food-price">¥6-40</div></div>
+      <div class="food-item"><div class="food-icon">🍯</div><div class="food-name">果仁蜜饼 Baklava</div><div class="food-price">¥15</div></div>
+      <div class="food-item"><div class="food-icon">🍦</div><div class="food-name">土耳其冰淇淋</div><div class="food-price">¥5</div></div>
+      <div class="food-item"><div class="food-icon">🥗</div><div class="food-name">地中海海鲜拼盘</div><div class="food-price">¥60-80</div></div>
+      <div class="food-item"><div class="food-icon">🍵</div><div class="food-name">土耳其红茶 Çay</div><div class="food-price">¥3</div></div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="section">
+    <h2 class="section-title">💡 行前实用贴士</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🛂</div>
+        <h4>免签入境</h4>
+        <p>中国护照免签！护照有效期>6个月，备好纸质往返机票+酒店订单+行程单+信用卡（可能抽查）。</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">✈️</div>
+        <h4>关键航班</h4>
+        <p><strong>三段国内飞</strong>：<br>
+        ① IST→DLM（9/30上午）✈️ 飞达拉曼<br>
+        ② AYT→NAV/ASR（10/2下午）✈️ 飞卡帕<br>
+        ③ NAV/ASR→IST（10/4上午11点左右）✈️ 回IST，15:40回国完全不赶<br>
+        提早订约¥1,200-1,800</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🚗</div>
+        <h4>🚌 大巴攻略</h4>
+        <p><strong>去卡什</strong>：飞达拉曼（DLM），机场门口Havaş大巴直达卡什，2h约¥50，经费特希耶海岸线。<br>
+        <strong>回程D400</strong>：卡什→安塔利亚坐大巴走D400沿海公路（3.5h约¥60），白天看Kaputaş等绝美观景点。Batı Antalya Tur 或 Kamil Koç公司。<br>
+        <strong>卡什当地</strong>：坐小巴Dolmuş去Kaputaş海滩，¥10/20min。</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎈</div>
+        <h4>热气球预订</h4>
+        <p>提前1个月预订！Royal/Butterfly公司约¥1,200-1,800。天气取消可免费改期。若不想坐，酒店露台看也是一道风景。</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">👗</div>
+        <h4>9月穿搭</h4>
+        <p>伊斯坦布尔20-30°C（长裙+薄外套）；卡什25-32°C（夏装+泳衣必备）；卡帕早晚凉10-15°C（带外套）。清真寺需遮肩膝，随身带围巾。</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">💵</div>
+        <h4>支付</h4>
+        <p>里拉为主，备欧元/美元现金。小费约10%。大巴扎砍价从30%起。打车用Bolt app更公道。</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📶</div>
+        <h4>通讯</h4>
+        <p>市区BIM超市买SIM卡（350里拉/20G），比机场便宜一半。或租移动WiFi。</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🛡️</div>
+        <h4>紧急电话</h4>
+        <p>112（急救/报警/火警）。中国驻伊斯坦布尔总领馆：+90-531-338-9459。外交部全球热线：+86-10-12308。</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>🇹🇷 土耳其8日逆时针环线 · 伊斯坦布尔→卡什→安塔利亚→卡帕多奇亚→伊斯坦布尔</p>
+  <p style="margin-top:4px;">📅 2026.9.27-10.4 · 信息仅供参考，出发前请核实最新价格和政策</p>
+</div>
+
+</body>
+</html>
